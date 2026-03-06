@@ -2,7 +2,7 @@ import typer
 from src.shapes import Point, Line, Circle, Square
 from src.storage import load_canvas, save_canvas
 
-app = typer.Typer(help="Vector Editor CLI")
+app = typer.Typer(help="Vector Editor CLI", no_args_is_help=True)
 
 @app.command()
 def create_point(x: float, y: float):
