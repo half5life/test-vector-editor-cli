@@ -1,4 +1,6 @@
 import typer
+from rich.console import Console
+from rich.table import Table
 from src.shapes import Point, Line, Circle, Square
 from src.storage import load_canvas, save_canvas
 
@@ -58,8 +60,22 @@ def list_shapes():
     if not shapes:
         typer.echo("Canvas is empty.")
     else:
+        console = Console()
+        table = Table(title="Shapes on Canvas")
+        table.add_column("ID", style="cyan", no_wrap=True)
+        table.add_column("Type", style="magenta")
+        table.add_column("Details", style="green")
+        table.add_column("Area", justify="right", style="blue")
+
         for shape in shapes:
-            typer.echo(repr(shape))
+            table.add_row(
+                shape.id,
+                shape.name,
+                str(shape),
+                f"{shape.area():.2f}"
+            )
+        
+        console.print(table)
 
 @app.command()
 def delete(shape_id: str):
