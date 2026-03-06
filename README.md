@@ -42,6 +42,21 @@
    pip install -r requirements.txt
    ```
 
+## Сборка и запуск через Docker
+
+1. Убедитесь, что у вас установлен [Docker](https://www.docker.com/).
+
+2. Соберите Docker-образ:
+   ```bash
+   docker build -t vector-editor-cli .
+   ```
+
+3. Запустите контейнер (пример команды создания точки):
+   ```bash
+   docker run --rm -v $(pwd)/data.json:/app/data.json vector-editor-cli create-point 1.0 2.0
+   ```
+   > **Важно:** Флаг `-v $(pwd)/data.json:/app/data.json` (или `${PWD}` в зависимости от ОС) позволяет сохранять состояние редактора в локальный файл `data.json`, чтобы оно не терялось при остановке контейнера.
+
 ## Использование (Примеры команд)
 
 Для запуска используйте команду `python src/cli.py` (или `python -m src.cli` в зависимости от настройки).
