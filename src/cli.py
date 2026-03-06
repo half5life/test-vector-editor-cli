@@ -1,0 +1,76 @@
+import typer
+from src.shapes import Point, Line, Circle, Square
+from src.storage import load_canvas, save_canvas
+
+app = typer.Typer(help="Vector Editor CLI")
+
+@app.command()
+def create_point(x: float, y: float):
+    """Create a point."""
+    canvas = load_canvas()
+    point = Point(x, y)
+    canvas.add_shape(point)
+    save_canvas(canvas)
+    typer.echo(f"Created {point}")
+
+@app.command()
+def create_line(start_x: float, start_y: float, end_x: float, end_y: float):
+    """Create a line."""
+    canvas = load_canvas()
+    start_point = Point(start_x, start_y)
+    end_point = Point(end_x, end_y)
+    line = Line(start_point, end_point)
+    canvas.add_shape(line)
+    save_canvas(canvas)
+    typer.echo(f"Created {line}")
+
+@app.command()
+def create_circle(center_x: float, center_y: float, radius: float):
+    """Create a circle."""
+    if radius <= 0:
+        typer.echo("Error: Radius must be positive.", err=True)
+        raise typer.Exit(code=1)
+    canvas = load_canvas()
+    center = Point(center_x, center_y)
+    circle = Circle(center, radius)
+    canvas.add_shape(circle)
+    save_canvas(canvas)
+    typer.echo(f"Created {circle}")
+
+@app.command()
+def create_square(x: float, y: float, side_length: float):
+    """Create a square."""
+    if side_length <= 0:
+        typer.echo("Error: Side length must be positive.", err=True)
+        raise typer.Exit(code=1)
+    canvas = load_canvas()
+    top_left = Point(x, y)
+    square = Square(top_left, side_length)
+    canvas.add_shape(square)
+    save_canvas(canvas)
+    typer.echo(f"Created {square}")
+
+@app.command(name="list")
+def list_shapes():
+    """List all shapes."""
+    canvas = load_canvas()
+    shapes = canvas.get_all()
+    if not shapes:
+        typer.echo("Canvas is empty.")
+    else:
+        for shape in shapes:
+            typer.echo(repr(shape))
+
+@app.command()
+def delete(shape_id: str):
+    """Delete a shape by its ID."""
+    canvas = load_canvas()
+    if canvas.remove_shape(shape_id):
+        save_canvas(canvas)
+        typer.echo(f"Deleted shape {shape_id}.")
+    else:
+        typer.echo(f"Error: Shape {shape_id} not found.", err=True)
+        raise typer.Exit(code=1)
+
+if __name__ == "__main__":
+    app()

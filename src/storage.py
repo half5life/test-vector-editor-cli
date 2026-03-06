@@ -1,0 +1,52 @@
+import json
+import os
+from src.shapes import Shape, Point, Line, Circle, Square
+from src.canvas import Canvas
+
+DATA_FILE = "data.json"
+
+def shape_to_dict(shape: Shape) -> dict:
+    data = {"type": shape.name, "id": shape.id}
+    if isinstance(shape, Point):
+        data.update({"x": shape.x, "y": shape.y})
+    elif isinstance(shape, Line):
+        data.update({"start": shape_to_dict(shape.start), "end": shape_to_dict(shape.end)})
+    elif isinstance(shape, Circle):
+        data.update({"center": shape_to_dict(shape.center), "radius": shape.radius})
+    elif isinstance(shape, Square):
+        data.update({"top_left": shape_to_dict(shape.top_left), "side_length": shape.side_length})
+    return data
+
+def dict_to_shape(data: dict) -> Shape:
+    shape_type = data["type"]
+    shape_id = data["id"]
+    if shape_type == "Point":
+        shape = Point(data["x"], data["y"])
+    elif shape_type == "Line":
+        shape = Line(dict_to_shape(data["start"]), dict_to_shape(data["end"]))
+    elif shape_type == "Circle":
+        shape = Circle(dict_to_shape(data["center"]), data["radius"])
+    elif shape_type == "Square":
+        shape = Square(dict_to_shape(data["top_left"]), data["side_length"])
+    else:
+        raise ValueError(f"Unknown shape type: {shape_type}")
+    
+    shape.id = shape_id
+    return shape
+
+def load_canvas(filepath: str = DATA_FILE) -> Canvas:
+    canvas = Canvas()
+    if os.path.exists(filepath):
+        try:
+            with open(filepath, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                for shape_data in data:
+                    canvas.add_shape(dict_to_shape(shape_data))
+        except (json.JSONDecodeError, ValueError) as e:
+            print(f"Warning: Could not load data from {filepath}: {e}")
+    return canvas
+
+def save_canvas(canvas: Canvas, filepath: str = DATA_FILE) -> None:
+    data = [shape_to_dict(shape) for shape in canvas.get_all()]
+    with open(filepath, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=4)
