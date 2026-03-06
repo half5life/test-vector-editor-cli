@@ -7,6 +7,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src/ src/
-COPY data.json .
+
+RUN echo "[]" > data.json
 
 ENTRYPOINT ["python", "-m", "src.cli"]

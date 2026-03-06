@@ -59,42 +59,42 @@
 
 ## Использование (Примеры команд)
 
-Для запуска используйте команду `python src/cli.py` (или `python -m src.cli` в зависимости от настройки).
+Для запуска используйте команду `python -m src.cli`.
 
 **Создание точки:**
 ```bash
-python src/cli.py create-point 1.5 2.0
+python -m src.cli create-point 1.5 2.0
 ```
 
 **Создание отрезка (линии):**
 ```bash
-python src/cli.py create-line 0.0 0.0 5.0 5.0
+python -m src.cli create-line 0.0 0.0 5.0 5.0
 ```
 
 **Создание круга:**
 ```bash
-python src/cli.py create-circle 3.0 3.0 10.0
+python -m src.cli create-circle 3.0 3.0 10.0
 ```
 
 **Создание квадрата:**
 ```bash
-python src/cli.py create-square 1.0 1.0 4.0
+python -m src.cli create-square 1.0 1.0 4.0
 ```
 
 **Просмотр списка всех фигур:**
 ```bash
-python src/cli.py list
+python -m src.cli list
 ```
 
 **Удаление фигуры (по ID):**
 *ID фигуры можно узнать с помощью команды `list`.*
 ```bash
-python src/cli.py delete <shape_id>
+python -m src.cli delete <shape_id>
 ```
 
 **Удаление всех фигур (очистка холста):**
 ```bash
-python src/cli.py clear
+python -m src.cli clear
 ```
 
 ## Запуск тестов

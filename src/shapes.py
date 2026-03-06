@@ -17,9 +17,10 @@ class Shape(abc.ABC):
         """Returns the name of the shape type."""
         pass
         
+    @abc.abstractmethod
     def area(self) -> float:
-        """Returns the area of the shape. Default is 0.0 for points and lines."""
-        return 0.0
+        """Returns the area of the shape."""
+        pass
 
 
 class Point(Shape):
@@ -32,6 +33,9 @@ class Point(Shape):
     @property
     def name(self) -> str:
         return "Point"
+
+    def area(self) -> float:
+        return 0.0
 
     def __repr__(self) -> str:
         return f"Point(id='{self.id}', x={self.x}, y={self.y})"
@@ -47,6 +51,9 @@ class Line(Shape):
     @property
     def name(self) -> str:
         return "Line"
+
+    def area(self) -> float:
+        return 0.0
 
     def __repr__(self) -> str:
         return f"Line(id='{self.id}', start={self.start}, end={self.end})"
@@ -67,7 +74,7 @@ class Circle(Shape):
         return math.pi * (self.radius ** 2)
 
     def __repr__(self) -> str:
-        return f"Circle(id='{self.id}', center={self.center}, radius={self.radius})"
+        return f"Circle(id='{self.id}', center={self.center}, radius={self.radius}, area={self.area():.2f})"
 
 
 class Square(Shape):
@@ -85,4 +92,4 @@ class Square(Shape):
         return self.side_length ** 2
 
     def __repr__(self) -> str:
-        return f"Square(id='{self.id}', top_left={self.top_left}, side_length={self.side_length})"
+        return f"Square(id='{self.id}', top_left={self.top_left}, side_length={self.side_length}, area={self.area():.2f})"

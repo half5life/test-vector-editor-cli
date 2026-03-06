@@ -72,5 +72,13 @@ def delete(shape_id: str):
         typer.echo(f"Error: Shape {shape_id} not found.", err=True)
         raise typer.Exit(code=1)
 
+@app.command()
+def clear():
+    """Remove all shapes from the canvas."""
+    canvas = load_canvas()
+    canvas.clear()
+    save_canvas(canvas)
+    typer.echo("Canvas cleared.")
+
 if __name__ == "__main__":
     app()
