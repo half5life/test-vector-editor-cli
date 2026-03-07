@@ -1,7 +1,7 @@
 import typer
 from rich.console import Console
 from rich.table import Table
-from src.shapes import Point, Line, Circle, Square
+from src.shapes import Point, Line, Circle, Square, Rectangle, Oval
 from src.storage import load_canvas, save_canvas
 
 app = typer.Typer(help="Vector Editor CLI", no_args_is_help=True)
@@ -51,6 +51,32 @@ def create_square(x: float, y: float, side_length: float):
     canvas.add_shape(square)
     save_canvas(canvas)
     typer.echo(f"Created {square}")
+
+@app.command()
+def create_rectangle(x: float, y: float, width: float, height: float):
+    """Create a rectangle."""
+    if width <= 0 or height <= 0:
+        typer.echo("Error: Width and height must be positive.", err=True)
+        raise typer.Exit(code=1)
+    canvas = load_canvas()
+    top_left = Point(x, y)
+    rectangle = Rectangle(top_left, width, height)
+    canvas.add_shape(rectangle)
+    save_canvas(canvas)
+    typer.echo(f"Created {rectangle}")
+
+@app.command()
+def create_oval(center_x: float, center_y: float, radius_x: float, radius_y: float):
+    """Create an oval."""
+    if radius_x <= 0 or radius_y <= 0:
+        typer.echo("Error: Radii must be positive.", err=True)
+        raise typer.Exit(code=1)
+    canvas = load_canvas()
+    center = Point(center_x, center_y)
+    oval = Oval(center, radius_x, radius_y)
+    canvas.add_shape(oval)
+    save_canvas(canvas)
+    typer.echo(f"Created {oval}")
 
 @app.command(name="list")
 def list_shapes():
