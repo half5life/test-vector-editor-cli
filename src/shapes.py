@@ -105,3 +105,47 @@ class Square(Shape):
 
     def __repr__(self) -> str:
         return f"Square(id='{self.id}', top_left={self.top_left}, side_length={self.side_length}, area={self.area():.2f})"
+
+
+class Rectangle(Shape):
+    """Class representing a rectangle."""
+    def __init__(self, top_left: Point, width: float, height: float) -> None:
+        super().__init__()
+        self.top_left: Point = top_left
+        self.width: float = width
+        self.height: float = height
+
+    @property
+    def name(self) -> str:
+        return "Rectangle"
+
+    def area(self) -> float:
+        return self.width * self.height
+
+    def __str__(self) -> str:
+        return f"Top-left: {self.top_left}, Width: {self.width}, Height: {self.height}"
+
+    def __repr__(self) -> str:
+        return f"Rectangle(id='{self.id}', top_left={self.top_left}, width={self.width}, height={self.height}, area={self.area():.2f})"
+
+
+class Oval(Shape):
+    """Class representing an oval."""
+    def __init__(self, center: Point, radius_x: float, radius_y: float) -> None:
+        super().__init__()
+        self.center: Point = center
+        self.radius_x: float = radius_x
+        self.radius_y: float = radius_y
+
+    @property
+    def name(self) -> str:
+        return "Oval"
+
+    def area(self) -> float:
+        return math.pi * self.radius_x * self.radius_y
+
+    def __str__(self) -> str:
+        return f"Center: {self.center}, Radius X: {self.radius_x}, Radius Y: {self.radius_y}"
+
+    def __repr__(self) -> str:
+        return f"Oval(id='{self.id}', center={self.center}, radius_x={self.radius_x}, radius_y={self.radius_y}, area={self.area():.2f})"
