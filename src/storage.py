@@ -45,7 +45,7 @@ def dict_to_shape(data: dict) -> Shape:
     except KeyError as e:
         raise ValueError(f"Missing required data field {e} for shape type {data.get('type', 'Unknown')}")
 
-def load_canvas(filepath: str = DATA_FILE) -> Canvas:
+def load_canvas(filepath: str = DATA_FILE, raise_errors: bool = False) -> Canvas:
     canvas = Canvas()
     if os.path.exists(filepath):
         try:
@@ -54,7 +54,11 @@ def load_canvas(filepath: str = DATA_FILE) -> Canvas:
                 for shape_data in data:
                     canvas.add_shape(dict_to_shape(shape_data))
         except (json.JSONDecodeError, ValueError) as e:
+            if raise_errors:
+                raise
             print(f"Warning: Could not load data from {filepath}: {e}")
+    elif raise_errors:
+        raise FileNotFoundError(f"File {filepath} not found.")
     return canvas
 
 def save_canvas(canvas: Canvas, filepath: str = DATA_FILE) -> None:

@@ -1,3 +1,4 @@
+import json
 import typer
 from rich.console import Console
 from rich.table import Table
@@ -121,6 +122,37 @@ def clear():
     canvas.clear()
     save_canvas(canvas)
     typer.echo("Canvas cleared.")
+
+@app.command()
+def save(filename: str):
+    """Save the current canvas to a specified file."""
+    canvas = load_canvas()
+    try:
+        save_canvas(canvas, filename)
+        typer.echo(f"Canvas successfully saved to {filename}")
+    except Exception as e:
+        typer.echo(f"Error saving to {filename}: {e}", err=True)
+        raise typer.Exit(code=1)
+
+@app.command()
+def load(filename: str):
+    """Load canvas from a specified file and overwrite the current canvas."""
+    try:
+        canvas = load_canvas(filename, raise_errors=True)
+        save_canvas(canvas)
+        typer.echo(f"Canvas successfully loaded from {filename}")
+    except FileNotFoundError:
+        typer.echo(f"Error: File '{filename}' not found.", err=True)
+        raise typer.Exit(code=1)
+    except json.JSONDecodeError:
+        typer.echo(f"Error: File '{filename}' contains invalid JSON.", err=True)
+        raise typer.Exit(code=1)
+    except ValueError as e:
+        typer.echo(f"Error: Invalid shape data in '{filename}': {e}", err=True)
+        raise typer.Exit(code=1)
+    except Exception as e:
+        typer.echo(f"Error loading from '{filename}': {e}", err=True)
+        raise typer.Exit(code=1)
 
 if __name__ == "__main__":
     app()
